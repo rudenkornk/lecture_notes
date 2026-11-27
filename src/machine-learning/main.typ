@@ -61,3 +61,9 @@
 )[
   #include "10-metrics-features-clustering.typ"
 ]
+#chapter(
+  "11 · Прогноз ежедневных продаж",
+  "24.11.2026 · Временные ряды: признаки, стратегии прогноза и проверка на истории.",
+)[
+  #include "11-sales-forecasting.typ"
+]
