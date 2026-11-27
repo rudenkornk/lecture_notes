@@ -11,3 +11,4 @@
 #include "lectures/09-allocator-design.typ"
 #include "lectures/10-x86-64-assembly.typ"
 #include "lectures/11-elf-linking.typ"
+#include "lectures/12-process-startup.typ"
