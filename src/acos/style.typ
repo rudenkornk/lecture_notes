@@ -59,10 +59,30 @@
   body
 }
 
+#let front-page() = page[
+  #v(12mm)
+  #text(
+    size: 28pt,
+    weight: "bold",
+  )[Архитектура компьютера и~операционные системы]
+
+  #text(size: 14pt, fill: muted)[Краткий конспект лекций · Осень 2026]
+  #v(10mm)
+  #set text(size: 12pt)
+  #show outline.entry: it => block(above: 12pt, link(
+    it.element.location(),
+    grid(
+      columns: (5.5em, 1fr),
+      text(fill: accent, it.element.supplement), it.inner(),
+    ),
+  ))
+  #outline(title: [Содержание], depth: 1)
+]
+
 #let chapter(id, date, title, summary) = {
   pagebreak(weak: true)
   text(size: 9pt, weight: "bold", fill: accent)[ЛЕКЦИЯ #id #h(1fr) #date]
-  heading(level: 1, title)
+  heading(level: 1, supplement: [Лекция #id], title)
   context [#metadata((
     id: id,
     edge: "start",

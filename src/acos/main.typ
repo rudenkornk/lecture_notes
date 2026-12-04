@@ -1,5 +1,7 @@
-#import "style.typ": setup
+#import "style.typ": front-page, setup
 #show: setup
+
+#front-page()
 
 #include "lectures/01-io-ports.typ"
 #include "lectures/02-mmio-interrupts.typ"
