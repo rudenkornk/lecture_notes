@@ -1,5 +1,7 @@
-#import "style.typ": chapter, notes
+#import "style.typ": chapter, front-page, notes
 #show: notes
+
+#front-page()
 
 #chapter(
   "01 · Задачи машинного обучения",

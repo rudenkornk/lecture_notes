@@ -54,6 +54,35 @@
   body
 }
 
+#let front-page() = page(columns: 1)[
+  #v(17mm)
+  #text(
+    font: "PT Sans",
+    size: 28pt,
+    weight: "bold",
+    fill: ink,
+  )[Машинное обучение]
+
+  #text(
+    font: "PT Sans",
+    size: 13pt,
+    fill: muted,
+  )[Конспект занятий Никиты Волкова]
+  #v(9mm)
+  #set par(justify: false)
+  #set text(size: 12pt)
+  #show outline.entry: set block(above: 9pt)
+  #outline(
+    title: text(
+      font: "PT Sans",
+      size: 16pt,
+      weight: "bold",
+      fill: ink,
+    )[Содержание],
+    depth: 1,
+  )
+]
+
 #let chapter(title, subtitle, body) = {
   pagebreak(weak: true)
   heading(level: 1, title)
