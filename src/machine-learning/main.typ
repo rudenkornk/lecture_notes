@@ -67,3 +67,9 @@
 )[
   #include "11-sales-forecasting.typ"
 ]
+#chapter(
+  "12 · Введение в нейронные сети",
+  "01.12.2026 · Полносвязная сеть, обратное распространение ошибки и обучение в PyTorch.",
+)[
+  #include "12-neural-networks.typ"
+]
