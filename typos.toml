@@ -7,4 +7,5 @@ extend-ignore-re = [
 
 [default.extend-words]
 FPR = "FPR"
+IST = "IST"
 MAPE = "MAPE"
