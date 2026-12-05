@@ -67,7 +67,7 @@
   scope: "parent",
   kind: "backprop",
   supplement: none,
-  block(width: 100%, inset: (bottom: 24mm))[
+  block(width: 100%, inset: (bottom: 16mm))[
     #let mark(value, color) = box(inset: 2pt, fill: rgb(color), value)
     #let layer(dx, dy, dp, input-rule, incoming, parameter-rule) = block(
       width: 100%,
@@ -105,17 +105,25 @@
     }
     #set text(size: 11pt)
     #let frame(value) = box(inset: 3pt, stroke: 0.4pt + muted, value)
-    *Прямой проход:* выход слоя становится входом следующего.
+    *Прямой проход →* Выход слоя становится входом следующего.
     $
       x_1 -> dots -> #frame($y_k=f_k (x_k,theta_k)$) ->^(x_(k+1)=y_k)
       #frame($y_(k+1)=f_(k+1) (x_(k+1),theta_(k+1))$) -> dots -> y_K
     $
-    *Обратный проход:* градиент по входу передаём влево, градиент по параметрам оставляем в слое.
+    *Скалярная запись.* Градиент по входу передаём влево, по параметру — ответвляем вниз.
     #pair(scalar($k$, $k+1$), scalar($k+1$, $k+2$))
-    #text(
-      size: 9pt,
-    )[Формулы показаны для скалярных величин; в матричном примере выше
-      тому же правилу цепочки соответствуют произведения с матрицами производных.]
+    #v(4pt)
+    *Запись через якобианы.* Градиенты $g_j=nabla_(y_j) L$ — столбцы.
+    $J_j=partial y_j \/ partial x_j$ и $B_j=partial y_j \/ partial theta_j$ — якобианы по входу и параметрам.
+    #let vector(i, prev) = layer(
+      $g_#prev$,
+      $g_#i$,
+      $nabla_(theta_#i) L$,
+      $J_#i^top g_#i$,
+      [],
+      $= B_#i^top g_#i$,
+    )
+    #pair(vector($k$, $k-1$), vector($k+1$, $k$))
   ],
 )
 
