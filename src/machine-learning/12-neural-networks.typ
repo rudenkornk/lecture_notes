@@ -69,42 +69,49 @@
   supplement: none,
   block(width: 100%, inset: (bottom: 24mm))[
     #let mark(value, color) = box(inset: 2pt, fill: rgb(color), value)
-    #let layer(i, next) = block(
+    #let layer(dx, dy, dp, input-rule, incoming, parameter-rule) = block(
       width: 100%,
       inset: 4pt,
       stroke: 0.4pt + muted,
     )[
-      #let dx = $(partial L)/(partial x_#i)$
-      #let dy = $(partial L)/(partial y_#i)$
-      #let dp = $(partial L)/(partial theta_#i)$
       #align(center, grid(
         columns: (auto, auto, auto),
         align: (right + horizon, center + horizon, left + horizon),
         column-gutter: 2pt,
-        [#mark(
-            dx,
-            "e2efdf",
-          ) $= #dy dot (partial y_#i)/(partial x_#i) quad arrow.l$],
+        row-gutter: 2pt,
+        [#mark(dx, "e2efdf") $= #input-rule quad arrow.l$],
         mark(dy, "e1edf5"),
-        $= (partial L)/(partial x_#next)$,
+        incoming,
 
         [], $arrow.b$, [],
-        [], mark(dp, "f8e7d6"), $= #dy dot (partial y_#i)/(partial theta_#i)$,
+        [], mark(dp, "f8e7d6"), parameter-rule,
       ))
     ]
+    #let pair(a, b) = grid(
+      columns: (1fr, auto, 1fr),
+      align: top,
+      a, pad(top: 8pt, $arrow.l$), b,
+    )
+    #let scalar(i, next) = {
+      let dy = $(partial L)/(partial y_#i)$
+      layer(
+        $(partial L)/(partial x_#i)$,
+        dy,
+        $(partial L)/(partial theta_#i)$,
+        $#dy dot (partial y_#i)/(partial x_#i)$,
+        $= (partial L)/(partial x_#next)$,
+        $= #dy dot (partial y_#i)/(partial theta_#i)$,
+      )
+    }
     #set text(size: 11pt)
     #let frame(value) = box(inset: 3pt, stroke: 0.4pt + muted, value)
     *Прямой проход:* выход слоя становится входом следующего.
     $
-      x_1 -> dots -> #frame($y_k=f_k(x_k,theta_k)$) ->^(x_(k+1)=y_k)
-      #frame($y_(k+1)=f_(k+1)(x_(k+1),theta_(k+1))$) -> dots -> y_K
+      x_1 -> dots -> #frame($y_k=f_k (x_k,theta_k)$) ->^(x_(k+1)=y_k)
+      #frame($y_(k+1)=f_(k+1) (x_(k+1),theta_(k+1))$) -> dots -> y_K
     $
     *Обратный проход:* градиент по входу передаём влево, градиент по параметрам оставляем в слое.
-    #grid(
-      columns: (1fr, auto, 1fr),
-      align: top,
-      layer($k$, $k+1$), pad(top: 8pt, $arrow.l$), layer($k+1$, $k+2$),
-    )
+    #pair(scalar($k$, $k+1$), scalar($k+1$, $k+2$))
     #text(
       size: 9pt,
     )[Формулы показаны для скалярных величин; в матричном примере выше
