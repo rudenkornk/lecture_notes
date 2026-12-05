@@ -62,6 +62,56 @@
 )
 
 #pagebreak()
+#figure(
+  placement: bottom,
+  scope: "parent",
+  kind: "backprop",
+  supplement: none,
+  block(width: 100%, inset: (bottom: 24mm))[
+    #let mark(value, color) = box(inset: 2pt, fill: rgb(color), value)
+    #let layer(i, next) = block(
+      width: 100%,
+      inset: 4pt,
+      stroke: 0.4pt + muted,
+    )[
+      #let dx = $(partial L)/(partial x_#i)$
+      #let dy = $(partial L)/(partial y_#i)$
+      #let dp = $(partial L)/(partial theta_#i)$
+      #align(center, grid(
+        columns: (auto, auto, auto),
+        align: (right + horizon, center + horizon, left + horizon),
+        column-gutter: 2pt,
+        [#mark(
+            dx,
+            "e2efdf",
+          ) $= #dy dot (partial y_#i)/(partial x_#i) quad arrow.l$],
+        mark(dy, "e1edf5"),
+        $= (partial L)/(partial x_#next)$,
+
+        [], $arrow.b$, [],
+        [], mark(dp, "f8e7d6"), $= #dy dot (partial y_#i)/(partial theta_#i)$,
+      ))
+    ]
+    #set text(size: 11pt)
+    #let frame(value) = box(inset: 3pt, stroke: 0.4pt + muted, value)
+    *Прямой проход:* выход слоя становится входом следующего.
+    $
+      x_1 -> dots -> #frame($y_k=f_k(x_k,theta_k)$) ->^(x_(k+1)=y_k)
+      #frame($y_(k+1)=f_(k+1)(x_(k+1),theta_(k+1))$) -> dots -> y_K
+    $
+    *Обратный проход:* градиент по входу передаём влево, градиент по параметрам оставляем в слое.
+    #grid(
+      columns: (1fr, auto, 1fr),
+      align: top,
+      layer($k$, $k+1$), pad(top: 8pt, $arrow.l$), layer($k+1$, $k+2$),
+    )
+    #text(
+      size: 9pt,
+    )[Формулы показаны для скалярных величин; в матричном примере выше
+      тому же правилу цепочки соответствуют произведения с матрицами производных.]
+  ],
+)
+
 #sheet(
   "12 · Как посчитать все градиенты",
   "01.12.2026 · Двухслойный пример с доски.",
@@ -116,10 +166,9 @@
     Здесь $bold(1)_n$ — столбец единиц длины $n$.
 
     == Почему обратный проход выгоден
-    Для цепочки из $K$ слоёв на прямом проходе сохраняем входы и нужные промежуточные значения.
-    Назад идём от скалярной потери. Каждый слой получает градиент по выходу и по правилу
-    цепочки вычисляет два результата: градиент по своим параметрам и градиент по входу.
-    Последний передаётся предыдущему слою.
+    На схеме внизу каждый слой объединяет линейную часть и активацию: например,
+    $x_2=U$, $y_2=hat(Y)$, $theta_2=(W_2,b_2)$. На прямом пути сохраняем значения для
+    локальных производных. На обратном пути начинаем с производной скалярной потери $L$.
 
     #key[Если отдельно разворачивать цепочку для каждого слоя, её хвосты придётся вычислять
       снова: до $1+2+dots+K$ обработок слоёв. Обратное распространение ошибки
