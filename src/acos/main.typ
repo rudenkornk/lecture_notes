@@ -15,3 +15,4 @@
 #include "lectures/11-elf-linking.typ"
 #include "lectures/12-process-startup.typ"
 #include "lectures/13-interrupts-exceptions.typ"
+#include "lectures/14-process-scheduling.typ"
