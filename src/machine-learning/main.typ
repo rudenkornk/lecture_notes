@@ -75,3 +75,9 @@
 )[
   #include "12-neural-networks.typ"
 ]
+#chapter(
+  "13 · Обучение глубоких нейронных сетей",
+  "08.12.2026 · Градиенты, регуляризация и оптимизация.",
+)[
+  #include "13-training-neural-networks.typ"
+]
